@@ -8,13 +8,13 @@ export default function Home() {
     name: "Prem Veer Singh",
     title: "Full Stack Software Developer",
     bio: "Building scalable web applications and seamless user experiences. Passionate about clean code, modern architectures, and solving complex problems.",
-    email: "prem.veer2836@gmail.com", // Replace with real email
+    email: "prem.veer2836@gmail.com",
   };
 
   const socialLinks = [
     { name: "GitHub", icon: <Github size={20} />, url: "https://github.com/PremveerSingh195" },
     { name: "LinkedIn", icon: <Linkedin size={20} />, url: "https://www.linkedin.com/in/premveer-singh-b6766017a/" },
-    { name: "X / Twitter", icon: <Twitter size={20} />, url: "https://x.com/Premvee56413547" },
+    { name: "X / Twitter", icon: <Twitter size={20} />, url: "https://x.com/Premveer007" },
     { name: "Email", icon: <Mail size={20} />, url: `mailto:${personalInfo.email}` },
   ];
 
