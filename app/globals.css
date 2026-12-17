@@ -1,2 +1,277 @@
 @import "tailwindcss";
+@plugin "@tailwindcss/typography";
 
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --bg: #fbfbfa;
+  --fg: #191918;
+  --fg-secondary: #3f3f3c;
+  --fg-muted: #706f6b;
+  --fg-faint: #a19f99;
+  --surface: #ffffff;
+  --surface-muted: #f0efed;
+  --border: #e4e3df;
+  --ring: #2563eb;
+  --signal: #16a34a;
+}
+
+.dark {
+  --bg: #141416;
+  --fg: #f0f0ed;
+  --fg-secondary: #c8c8c4;
+  --fg-muted: #8f8f8f;
+  --fg-faint: #5e5e62;
+  --surface: #1a1a1d;
+  --surface-muted: #222226;
+  --border: #2a2a2f;
+  --ring: #60a5fa;
+  --signal: #22c55e;
+}
+
+@theme inline {
+  --color-background: var(--bg);
+  --color-foreground: var(--fg);
+  --color-secondary: var(--fg-secondary);
+  --color-muted-foreground: var(--fg-muted);
+  --color-faint: var(--fg-faint);
+  --color-surface: var(--surface);
+  --color-muted: var(--surface-muted);
+  --color-border: var(--border);
+  --color-ring: var(--ring);
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+}
+
+html {
+  background-color: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--bg);
+  color: var(--fg);
+  line-height: 1.65;
+  text-wrap: pretty;
+}
+
+::selection {
+  background-color: color-mix(in srgb, var(--ring) 22%, transparent);
+}
+
+:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
+}
+
+/* Amanv-inspired terminal session rail */
+.session {
+  position: relative;
+}
+
+@media (min-width: 640px) {
+  .session {
+    padding-left: 1.75rem;
+  }
+
+  .session::before {
+    content: "";
+    position: absolute;
+    top: 0.55rem;
+    bottom: -2rem;
+    left: 0.3rem;
+    width: 1px;
+    background: var(--border);
+  }
+
+  .node {
+    position: relative;
+  }
+
+  .node::before {
+    content: "◇";
+    position: absolute;
+    top: 0;
+    left: -1.75rem;
+    width: 1rem;
+    text-align: center;
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    line-height: 1.75;
+    color: var(--fg-faint);
+    background: var(--bg);
+  }
+
+  .session > .node:first-child::before {
+    content: "┌";
+    color: var(--fg-muted);
+  }
+
+  .session-end {
+    position: relative;
+    padding-left: 1.75rem;
+  }
+
+  .session-end::before {
+    content: "└";
+    position: absolute;
+    top: 0;
+    left: 0.3rem;
+    width: 1rem;
+    font-family: var(--font-mono);
+    color: var(--fg-muted);
+    background: var(--bg);
+  }
+}
+
+.node + .node {
+  margin-top: 2.75rem;
+}
+
+.node-label {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 400;
+  letter-spacing: 0.08em;
+  text-transform: lowercase;
+  color: var(--fg-muted);
+}
+
+/* Kartik-inspired tactile pill button */
+.tactile-btn {
+  background: linear-gradient(180deg, #ffffff 0%, #f0efed 100%);
+  box-shadow:
+    0 0 0 1px rgb(0 0 0 / 0.11),
+    inset 0 1px 0 rgb(255 255 255 / 0.9),
+    0 1px 2px rgb(0 0 0 / 0.05),
+    0 4px 12px -4px rgb(0 0 0 / 0.08);
+  transition:
+    transform 220ms cubic-bezier(0.34, 1.35, 0.64, 1),
+    filter 180ms ease,
+    box-shadow 180ms ease;
+}
+
+.dark .tactile-btn {
+  background: linear-gradient(180deg, #2d2d32 0%, #202024 100%);
+  box-shadow:
+    0 0 0 1px rgb(0 0 0 / 0.85),
+    inset 0 0 0 1px rgb(255 255 255 / 0.06),
+    inset 0 1px 0 rgb(255 255 255 / 0.12),
+    0 1px 2px rgb(0 0 0 / 0.3),
+    0 4px 12px -4px rgb(0 0 0 / 0.45);
+}
+
+.tactile-btn:hover {
+  filter: brightness(0.98);
+}
+
+.dark .tactile-btn:hover {
+  filter: brightness(1.1);
+}
+
+.tactile-btn:active {
+  transform: scale(0.97);
+}
+
+/* Manthan-inspired long-form prose & syntax highlighting */
+.prose-article pre {
+  background-color: #1c1d21;
+  color: #e6edf3;
+  border: 1px solid var(--border);
+  border-radius: 0.75rem;
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  line-height: 1.65;
+}
+
+.prose-article pre code {
+  background: transparent;
+  padding: 0;
+  color: inherit;
+  font-size: inherit;
+}
+
+.prose-article :not(pre) > code {
+  background-color: var(--surface-muted);
+  border: 1px solid var(--border);
+  border-radius: 0.35rem;
+  padding: 0.125rem 0.375rem;
+  font-family: var(--font-mono);
+  font-size: 0.84em;
+  font-weight: 400;
+}
+
+.prose-article :not(pre) > code::before,
+.prose-article :not(pre) > code::after {
+  content: none;
+}
+
+.hljs-comment,
+.hljs-quote {
+  color: #8b949e;
+  font-style: italic;
+}
+
+.hljs-keyword,
+.hljs-selector-tag,
+.hljs-subst {
+  color: #ff7b72;
+}
+
+.hljs-number,
+.hljs-literal,
+.hljs-variable,
+.hljs-template-variable,
+.hljs-tag .hljs-attr {
+  color: #79c0ff;
+}
+
+.hljs-string,
+.hljs-doctag {
+  color: #a5d6ff;
+}
+
+.hljs-title,
+.hljs-section,
+.hljs-selector-id {
+  color: #d2a8ff;
+  font-weight: 600;
+}
+
+.hljs-type,
+.hljs-class .hljs-title,
+.hljs-built_in {
+  color: #ffa657;
+}
+
+.hljs-attribute,
+.hljs-name,
+.hljs-tag {
+  color: #7ee787;
+}
+
+.hljs-addition {
+  color: #aff5b4;
+  background-color: rgb(46 160 67 / 0.15);
+}
+
+.hljs-deletion {
+  color: #ffdcd7;
+  background-color: rgb(248 81 73 / 0.15);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .tactile-btn,
+  * {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
